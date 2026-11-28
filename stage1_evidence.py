@@ -68,12 +68,11 @@ def pressure_figures(case, run, output):
     fig, axis = plt.subplots(figsize=(8.5, 4), layout="constrained")
     t_return = theory(case)["round_trip_s"]
     axis.plot(time, run["pressure"][:, -1] / 1e6, color=COLORS["bulk"], lw=2, label="MOC")
-    axis.plot(dense, exact[:, -1] / 1e6, "k--", lw=1, label="Analytical finite closure")
+    axis.plot(dense, exact[:, -1] / 1e6, "k--", lw=1)
     axis.axvline(t_return, color="0.4", ls=":", label=f"First return at {t_return * 1e3:.2f} ms")
-    axis.axhline(case.phase_limit / 1e6, color="#9b6000", ls="--", label=PHASE_LABEL)
+    axis.axhline(case.phase_limit / 1e6, color="#9b6000", ls="--", label="Methane saturation pressure (111 K)")
     if crossing is not None:
-        axis.axvspan(crossing, t_return + 1.5 * case.closure_time, color="#e6b96f", alpha=.18,
-                     label="Single-phase continuation after crossing")
+        axis.axvspan(crossing, t_return + 1.5 * case.closure_time, color="#e6b96f", alpha=.18)
     axis.set(xlim=(t_return - .4 * case.closure_time, t_return + 1.5 * case.closure_time),
              ylim=(-.15, 1.55), xlabel="Time after closure starts [s]", ylabel="Valve absolute pressure [MPa]",
              title="First reservoir reflection at the valve")
