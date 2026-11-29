@@ -420,7 +420,8 @@ def run_results():
 
     LENGTHS = [4.0, 10.0, 20.0]
     MESHES = [2, 4, 8, 16, 32, 64, 128, 256]   # element counts, doubling each time
-    NCONV = 64                     # mesh reported as "converged" (EB < 0.001 % vs analytical)
+    NCONV = 32                     # converged mesh, chosen by mesh convergence: % change from the
+                                   # previous (16-el.) mesh < 0.1 % for all six modes (max 0.084 %, mode 6)
 
     # ---------------- mesh study ----------------
     # For every length and mesh, store two measures per mode:
@@ -986,7 +987,7 @@ def run_ansys():
 #   stage2_fig_ansys_vs_EB_FEM_freq.png  frequencies per mode, one panel per length
 #   stage2_fig_ansys_vs_EB_FEM_pct.png   % difference from EB theory per mode
 
-CMP_NE = 64                       # own-FEM mesh used for comparison (same as NCONV in section 4)
+CMP_NE = 32                      # own-FEM mesh used for comparison: the mesh-convergence choice (NCONV, section 4)
 
 
 def run_comparison():
