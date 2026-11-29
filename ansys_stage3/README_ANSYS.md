@@ -69,6 +69,17 @@ Python model to within **0.12 %** on every one of the first six modes. The mode 
 * `fig5_out_of_plane.png`: vertical modes, ANSYS 3D vs Python grillage
 * `ansys_plots/`: native ANSYS contour plots of modes 1 to 6 (B1 = PIPE289 tube render, C2 = ELBOW290, D1 = 3D view)
 
+## Extra ANSYS checks (`ansys_extra.py`, `appendix_figs.py`)
+
+| Check | Result |
+|---|---|
+| Mesh grid: 25 runs, h = 2 to 0.125 m × 2 to 32 elements per bend (`results/ap_ansys_mesh.csv`) | design mesh (0.5 m, 8 per bend) within 0.17 % of the finest; Python on the same grid within 0.46 % |
+| Thermal cooldown 293 → 111 K, static (run T1) | loop entry movement −76.3 mm, max deflection 85.9 mm, anchor force 30.8 kN, max guide force 63.1 kN, S_E = 147.7 MPa (design SIF 4.74); all within 0.2 % of Python, and the bending-moment diagrams overlay |
+| Effective modal mass, x and y (parsed from the A1 output) | identical to Python for all six modes: mode 1 carries 20 % of the along-line mass, mode 3 carries 44 % of the across-line mass |
+| Set-up pictures (`setup_pictures.py`) | renders of the model with its supports. This needs the licence server, so run it on the UCL network or VPN |
+
+All of these numbers are collected in `results/appendix_numbers.json`.
+
 ## How to re-run
 
 ```
