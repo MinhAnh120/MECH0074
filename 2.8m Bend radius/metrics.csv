@@ -1,0 +1,30 @@
+quantity,value
+thermal movement (mm),92.66715444874976
+"thermal stress, cooldown only (MPa)",86.41793776213304
+where (thermal),"el 34, s = 32.2 m (bend)"
+"thermal anchor force, cooldown only (kN)",35.701088214129975
+"peak surge, full record (mm)",94.017984993602
+"peak surge, before phase limit (mm)",74.95743317996725
+anchor force static (kN),322.8040146899951
+anchor force peak (kN),883.8830303222614
+intermediate supports (anchors/guides/stops),7
+"worst intermediate support, peak (kN)",248.01263622801739
+which support,T
+"worst intermediate support, static (kN)",66.84393102557453
+"worst anchor moment, peak (kN m)",69.09383288898529
+bend flexibility k used (-),10.1
+von Mises peak (MPa),183.65279854503206
+axial part (MPa),4.912267350151026
+bending part (MPa),201.39576165365781
+hoop (MPa),53.30637740748207
+pipe length L (m),99.19291886010285
+2L/c (s),0.1988033511356418
+closure is,rapid (Joukowsky)
+theory dp (MPa),0.6810666594430759
+max dp at bends (MPa),0.6809447934236037
+forcing f_p = c/4L (Hz),2.5150481475478466
+f1..f6 (Hz),1.09 1.52 4.45 8.43 8.98 13.55
+nearest mode to f_p,"mode 2, ratio f_p/f = 1.65"
+first phase-limit crossing (s),0.218
+run time (s),1.7727901935577393
+bend SIF i used (-),2.9876389644727057
