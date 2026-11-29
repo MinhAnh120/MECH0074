@@ -11,19 +11,32 @@ MAN / Minh-Anh’s UCL MECH0074 coursework, 2026/27. Use only MinhAnh120/MECH007
 - [Verification and sources](#verification-and-sources)
 
 ## Run
-From a terminal with Python and the pinned requirements:
+Extract the Stage 1 ZIP and open a terminal in the extracted Stage 1 folder, next to `complete_stage1.py`. A Git checkout of this branch works too. Use Python 3.12 and the pinned requirements.
 
 ```sh
-git clone --branch stage1-pressure-waves https://github.com/MinhAnh120/MECH0074.git
-cd MECH0074
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
-python complete_stage1.py --out results/latest --code-version YOUR_CODE_COMMIT
+python complete_stage1.py --out results/latest
+python stage1_evidence.py --input results/latest --out results/latest/evidence
+python plot_logarithmic_convergence.py --input results/latest/convergence.csv
 ```
 
-Activation shown for Linux/macOS; Codespaces or another Python environment also works. Replace YOUR_CODE_COMMIT with the revision of the code being executed. Source SHA256 values are recorded independently, including when the working tree differs. These files are scripts: viewing them on GitHub does not execute them.
+Activation shown for Linux/macOS. On Windows, run the same Python commands after activating the virtual environment with `.\.venv\Scripts\Activate.ps1` in PowerShell. Source SHA-256 values identify the files used even when running from an archive without Git. A checkout can also pass `--code-version` with its commit ID.
+
+The submitted reference outputs are in [results/selected/](results/selected/). Fresh runs write to `results/latest/`. Compare `theory_comparison.csv` and `evidence/benchmark_checks.csv` for the surge, first arrivals, return time, period and spectrum peak. The expected bulk-speed benchmark gives about 0.751 MPa first rise, 182 ms round trip and 2.75 Hz.
+
+Reproduce the two supplementary studies from the same folder:
+
+```sh
+python -m studies.initial_handoff --out results/latest/initial_handoff
+python -m studies.stage1_cavitation.cavitation_sensitivity --out results/latest/cavitation
+```
+
+The initial 64.3 m handoff uses the checked-in [route configuration](studies/initial_handoff.json) and reproduces the selected CSV and plot. The cavity study checks column separation on the 100 m benchmark. Its selected CSVs, figures and metadata are in [studies/stage1_cavitation/results/](studies/stage1_cavitation/results/).
+
+**Supplied material and group work.** The coursework brief and shared `params.py` supplied the benchmark inputs. The teaching notebook supplied the basis for the method of characteristics and boundary conditions. The group adapted that method and added the benchmark checks, friction and wave-speed studies, phase screening, convergence and spectral analyses, handoff export, and separate cavity sensitivity. [Sources and attribution](docs/SOURCES.md)
 
 The original three-case teaching runner remains available:
 
@@ -75,15 +88,15 @@ The chosen strict <1% criterion checks first-rise and period changes relative to
 The peak-rise figure reports the first valve rise above its initial local pressure before the reservoir reflection returns. The error figure shows two of the three convergence metrics. The period check also appears in the CSV. The waveform metric compares each coarse trace with the finer trace at matching times and takes the largest absolute difference across all four stations.
 
 ## Interpretation
-The figure label **Methane saturation pressure (111 K, proxy)** refers to 95,873.89895 Pa absolute. The actual LNG composition is unknown. All prescribed rapid-baseline cases cross this screen: full pressure traces, periods and spectra are **formal single-phase verification**. No pressure clipping, cavity model or physical approval is implied. The first positive crest occurs before the detected threshold crossing.
+The figure label **Methane saturation pressure (111 K, proxy)** refers to 95,873.89895 Pa absolute. The actual LNG composition is unknown. All prescribed rapid-baseline cases cross this screen: full pressure traces, periods and spectra are **formal single-phase verification**. The benchmark solver continues its single-phase calculation after crossing. The first positive crest occurs before the detected threshold crossing. The separate cavity study explores the later response.
 
 The model is a horizontal uniform-area, constant-property MOC with quasi-steady signed Darcy resistance, fixed reservoir and prescribed valve flow. It omits local bend losses/reflections, elevation, cavity dynamics and moving-pipe feedback. The viscosity/roughness envelope is an engineering scenario, not an actual-fluid confidence interval.
 
 ## Beau handoff
-Read [BEAU_HANDOFF.md](docs/BEAU_HANDOFF.md). Benchmark stations10,25,50,100m are **not actual bends**. Supply the full reservoir-to-valve hydraulic length, four ordered bend stations, geometry revision and selected speed in a copy of route_template.json, then:
+Read [BEAU_HANDOFF.md](docs/BEAU_HANDOFF.md). The selected 64.3 m results preserve the initial handoff. For a new route, enter the full reservoir-to-valve hydraulic length, four ordered bend stations, geometry revision and selected speed in a copy of `route_template.json`, then:
 
 ```sh
-python export_bends.py route.json --out results/latest/bends --code-version YOUR_CODE_COMMIT
+python export_bends.py route.json --out results/latest/bends
 ```
 
 Null geometry is deliberately rejected. The exporter preserves a common time vector and each station’s wave delay and writes complete metadata/phase flags. Physical interpretation still needs actual composition and appropriate hydraulic modelling. Geometry-specific convergence must be checked after route changes.
@@ -93,7 +106,7 @@ Null geometry is deliberately rejected. The exporter preserves a common time vec
 The [Stage 1 evidence folder](results/selected/evidence/) contains plots and tables for the presentation and model appendix. Regenerate them after the full benchmark run:
 
 ```sh
-python stage1_evidence.py --input results/latest --out results/selected/evidence
+python stage1_evidence.py --input results/latest --out results/latest/evidence
 ```
 
 | Slide | Evidence to use |
@@ -103,7 +116,7 @@ python stage1_evidence.py --input results/latest --out results/selected/evidence
 | 15 | Use the [peak-rise plot](results/selected/logarithmic_convergence.png) with the separate [mesh-error plot](results/selected/logarithmic_convergence_error.png). The [standalone 3 s trace](results/selected/evidence/valve_pressure_3s.png) and [combined trace and spectrum](results/selected/evidence/valve_record_and_spectrum.png) are available for showing the longer valve response. |
 | 32 | `closure_pressure_comparison.png` compares the recorded maxima and minima over the first 2 s. The cases are benchmark scenarios for discussion. |
 
-The full time histories and spectra are generated in `results/latest` for the reproducible submission ZIP. See [executed validation](docs/VALIDATION.md) for the frequency estimator, the check at N = 640 and the limitations of the phase screen.
+The full time histories and spectra can be regenerated in `results/latest`. The ZIP includes the selected outputs as references. See [executed validation](docs/VALIDATION.md) for the frequency estimator, the check at N = 640 and the limitations of the phase screen.
 
 Twenty unittest cases cover the original eleven independent wave/steady/boundary/FFT/refinement checks, five researched-model/export tests, and four checks of between-sample waveform error, grid/station sampling, strict tolerance and invalid grid inputs. Synthetic geometry is used only in export tests. See [executed validation](docs/VALIDATION.md).
 

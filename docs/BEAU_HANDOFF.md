@@ -24,7 +24,9 @@ The optional `logarithmic_convergence.csv`, `logarithmic_convergence.png` and `l
 - Nominal constant Darcy f=0.01010783190; assumed-input sensitivity 0.00881783056–0.01163976282; f=0 and 0.020 are separate verification/teaching cases. See FRICTION_AND_PHASE.md for the qualified justification.
 - Auxiliary phase screen: pure methane at 111 K, p_sat=95873.89895 Pa absolute. Actual LNG composition is unknown. All rapid-baseline cases cross this threshold and are formal single-phase verification.
 
-## Geometry needed before actual bend histories can exist
+## Initial 64.3 m handoff and inputs for new routes
+
+The selected `Beau_pressure_histories.csv` and `Beau_pressure_histories.png` are from the initial 64.3 m route, with four bend midpoints and a valve sample. Reproduce them from `studies/initial_handoff.json` with `python -m studies.initial_handoff --out results/latest/initial_handoff`. Document the final geometry and forcing with the Stage 4 results.
 Provide the total reservoir-to-valve hydraulic centreline length, four ordered bend stations, a geometry revision/source, and the selected speed mode. Four right-angle bends of radius 1.4 m contribute 4*(pi/2)*1.4=8.79646 m to total arc length, in addition to straight runs. Agree whether a representative station is the bend midpoint; a compact single-pressure bend is an approximation. A resolved control-volume calculation could require inlet/outlet pressures, flows and momentum storage instead.
 
 Fill `route_template.json`; nulls are deliberate and cannot be run as real geometry. Specify duration/reaches appropriate to the *actual* route, and refine its hydraulic grid. The 100 m benchmark convergence does not establish convergence for every new route. No arbitrary four bend stations are invented.

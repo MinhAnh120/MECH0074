@@ -1,0 +1,9 @@
+{
+  "geometry_source": "Initial Stage 1 handoff at commit ab3cb1c4be35afed685d9dda8ffc92e37e6f14dd",
+  "length_m": 64.3,
+  "bend_stations_m": [15.1, 27.3, 37.0, 49.2],
+  "speed_mode": "bulk",
+  "reaches": 643,
+  "duration_s": 1.0,
+  "fft_periods": 50
+}
