@@ -1,0 +1,91 @@
+Run folder: ../../../project-files/stage3/runs_final_check/La30_H7.2_W7.2_R1.4_g12-21-28+top_b31p
+Loop from params.py: La = Lb = 30 m, H = 7.2 m, W = 7.2 m, R = 1.4 m, guides [12.0, 21.0, 28.0] + loop-top guide, bends b31p
+Route L = 90.40 m, 2L/c = 0.164 s, f_p = c/4L = 3.042 Hz (odd harmonics 3.04, 9.13, 15.21 Hz)
+script                  f1      f2      f3      f4      f5      f6
+stage3_loop.py       1.382   2.048   7.038  12.124  12.240  18.179
+stage3_modes.py      1.382   2.048   7.038  12.124  12.240  18.179
+stage3_rigour.py     1.382   2.048   7.038  12.124  12.240  18.179
+largest difference between scripts: 0.002 %
+mode nearest c/4L: mode 2 at 2.048 Hz (-32.7 % from 3.042 Hz)
+
+Guide placement search: 84652 layouts screened, 48942 meet S_E <= S_A, 180 run with surge dynamics
+Odd harmonics (bulk c): 3.04, 9.13, 15.21 Hz; 20 % bands: 2.43-3.65, 7.30-10.95, 12.17-18.25 Hz
+Limits: S_A = 206.8 MPa (thermal), 1.33 Sh = 183.4 MPa (pressure + surge, 0.75i)
+
+ # layout                                  n  sep1 sepAll inBand    S_E  S_occ  anc kN  gd kN  f1-f6 (Hz)
+ 1 both runs 13-15-27 + top                7   32%    20%      2  148.7  180.4   892.5  713.0   1.40  2.08  7.06 12.12 12.24 18.19
+ 2 both runs 13-15-27-29 + top             9   32%    20%      2  148.7  179.8   895.4  714.6   1.40  2.08  7.06 12.12 12.24 18.20
+ 3 both runs 12-21-28 + top                7   33%    20%      2  147.9  160.2   888.1  265.8   1.38  2.05  7.04 12.12 12.24 18.18
+ 4 both runs 13-15-26 + top                7   32%    20%      2  148.7  179.2   888.2  716.9   1.40  2.08  7.06 12.12 12.24 18.21
+ 5 both runs 13-15-25 + top                7   32%    19%      2  148.7  178.6   884.3  712.0   1.40  2.08  7.06 12.13 12.25 18.22
+ 6 both runs 13-15-25-29 + top             9   32%    19%      2  148.7  178.4   887.2  714.0   1.40  2.08  7.06 12.13 12.25 18.22
+ 7 both runs 13-15-25-27 + top             9   32%    19%      2  148.7  178.5   891.1  720.9   1.40  2.08  7.06 12.13 12.25 18.22
+ 8 both runs 13-15-25-27-29 + top         11   32%    19%      2  148.7  178.5   891.1  721.1   1.40  2.08  7.06 12.13 12.25 18.22
+ 9 both runs 13-15-24 + top                7   32%    19%      2  148.7  176.8   891.8  723.8   1.40  2.08  7.06 12.13 12.25 18.22
+10 both runs 13-15-23 + top                7   31%    19%      2  148.8  180.2   889.6  727.3   1.40  2.08  7.06 12.13 12.26 18.22
+11 both runs 13-15-23-29 + top             9   31%    19%      2  148.8  180.1   890.1  729.5   1.40  2.08  7.06 12.14 12.26 18.22
+12 both runs 13-15-23-27 + top             9   31%    19%      2  148.8  180.0   889.1  731.1   1.40  2.08  7.06 12.14 12.26 18.22
+13 both runs 13-15-23-27-29 + top         11   31%    19%      2  148.8  180.0   889.1  731.2   1.40  2.08  7.06 12.14 12.26 18.22
+14 both runs 12-21-29 + top                7   33%    19%      2  147.9  162.9   845.0  381.1   1.38  2.05  7.04 12.11 12.22 18.16
+15 both runs 12-21-27 + top                7   33%    19%      2  148.0  163.4   917.5  269.1   1.38  2.05  7.04 12.14 12.26 18.19
+
+Best layout for each number of guides (stage-2 ranking):
+  n= 0: both runs none                         sep_all    1%  in-band 7  S_E 104.0  S_occ  790.9 MPa
+  n= 1: up 4 | down none                       sep_all    2%  in-band 6  S_E 115.0  S_occ 1066.9 MPa
+  n= 2: both runs 19                           sep_all    5%  in-band 3  S_E 105.2  S_occ  181.9 MPa
+  n= 3: both runs 23 + top                     sep_all   16%  in-band 4  S_E 123.3  S_occ  132.4 MPa
+  n= 4: both runs 10-14                        sep_all    6%  in-band 5  S_E 107.4  S_occ  283.5 MPa
+  n= 5: both runs 12-21 + top                  sep_all   19%  in-band 2  S_E 147.9  S_occ  168.1 MPa
+  n= 6: both runs 10-15-16                     sep_all    6%  in-band 5  S_E 107.4  S_occ  285.5 MPa
+  n= 7: both runs 13-15-27 + top               sep_all   20%  in-band 2  S_E 148.7  S_occ  180.4 MPa
+  n= 8: both runs 9-19-27-29                   sep_all    6%  in-band 3  S_E 107.2  S_occ  273.1 MPa
+  n= 9: both runs 13-15-27-29 + top            sep_all   20%  in-band 2  S_E 148.7  S_occ  179.8 MPa
+  n=10: both runs 9-19-25-27-29                sep_all    6%  in-band 3  S_E 107.3  S_occ  276.7 MPa
+  n=11: both runs 13-15-25-27-29 + top         sep_all   19%  in-band 2  S_E 148.7  S_occ  178.5 MPa
+  n=12: both runs 9-19-23-25-27-29             sep_all    6%  in-band 3  S_E 107.3  S_occ  278.1 MPa
+  n=13: both runs 13-15-23-25-27-29 + top      sep_all   19%  in-band 2  S_E 148.8  S_occ  180.0 MPa
+
+RECOMMENDED: both runs 13-15-27 + top (7 guides)
+  f1-f8 = 1.40, 2.08, 7.06, 12.12, 12.24, 18.19, 19.14, 20.72 Hz
+  separation from 1st harmonic 32 %, from all checked odd harmonics 20 % (2 modes inside a 20 % band); Korteweg c: 11 %
+  S_E = 148.7 MPa (0.72 S_A); S_occ = 180.4 MPa (0.98 x 1.33 Sh); surge bend stress (full i) 222.4 MPa
+  anchor force thermal 31.6 kN + surge 860.9 kN; max guide force thermal 186.2 kN + surge 526.8 kN
+
+Forces at the 90 degree bends (bends/bend_forces.csv; internal forces in the local chord axes, tension +; surge/total = peak over the record)
+case            bend   end     N kN     V kN    M kNm   S MPa
+thermal            1 start     33.6     26.7   -130.2   147.9
+thermal            1   end     32.8    -27.8   -128.9   147.9
+thermal            2 start     32.8    -27.8     93.0   112.3
+thermal            2   end     33.6     26.7     94.3   112.3
+thermal            3 start     33.4    -25.0    102.1   118.2
+thermal            3   end     31.1     27.9     98.3   118.2
+thermal            4 start     31.1     27.9   -123.6   143.3
+thermal            4   end     33.4    -25.0   -127.4   143.3
+operating          1 start     32.9     26.2   -127.6   145.0
+operating          1   end     32.1    -27.2   -126.4   145.0
+operating          2 start     32.1    -27.2     91.1   110.0
+operating          2   end     32.9     26.2     92.3   110.0
+operating          3 start     32.8    -24.5     99.9   115.8
+operating          3   end     30.5     27.4     96.3   115.8
+operating          4 start     30.5     27.4   -121.2   140.5
+operating          4   end     32.8    -24.5   -124.8   140.5
+surge_dynamic      1 start    101.3     60.1   -181.8   181.8
+surge_dynamic      1   end    -62.3     75.3   -162.8   181.8
+surge_dynamic      2 start    -84.0    -74.4   -184.8   195.6
+surge_dynamic      2   end     69.3    -67.6   -192.1   195.6
+surge_dynamic      3 start     85.0    -68.2    176.8   196.1
+surge_dynamic      3   end     68.7    -76.4    196.1   196.1
+surge_dynamic      4 start   -100.7     89.7   -186.2   186.3
+surge_dynamic      4   end   -107.0     89.0    160.7   186.3
+total_envelope     1 start    134.2     86.3   -309.4   313.4
+total_envelope     1   end     88.8   -102.4   -289.1   313.4
+total_envelope     2 start    114.0   -101.6    238.4   266.1
+total_envelope     2   end    102.2     90.8    247.5   266.1
+total_envelope     3 start    117.8    -92.8    276.7   310.1
+total_envelope     3   end     99.2    102.6    292.4   310.1
+total_envelope     4 start    121.3    117.0   -307.3   307.9
+total_envelope     4   end    138.9    -89.1   -275.2   307.9
+fluid force on bend 1: steady 419.9 kN, peak 944.8 kN
+fluid force on bend 2: steady 419.9 kN, peak 944.8 kN
+fluid force on bend 3: steady 419.9 kN, peak 944.8 kN
+fluid force on bend 4: steady 419.9 kN, peak 944.8 kN

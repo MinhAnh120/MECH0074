@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+runs/
+ansys_stage3/runs/
+*.zip
+*.pptx
+guide_screen_all.csv

@@ -1,0 +1,17 @@
+case,description,f1,f2,f3,f4,f5,f6,max |diff| vs Python %,ANSYS run s
+A1,"BEAM188, B31.3 bend k (pressure), recommended guides",1.382,2.047,7.036,12.113,12.227,18.158,0.11,18
+A2,"BEAM188, B31.3 bend k (pressure), anchors only (no guides)",0.420,0.828,1.818,2.996,3.116,8.637,0.08,18
+A3,"BEAM188, rigid bends (k = 1), recommended guides",2.799,4.918,8.844,13.755,14.430,23.702,0.14,17
+A4,"BEAM188, B31.3 bend k (no pressure), recommended guides",1.308,1.954,6.929,11.974,12.112,17.871,0.12,17
+A5,"BEAM188 + thermal pre-stress (293 K -> 111 K), recommended guides",1.392,2.056,7.040,12.120,12.234,18.163,0.12,18
+B1,"PIPE289 (Timoshenko pipe), SFLEX bend k (pressure), recommended guides",1.410,2.089,6.879,11.915,12.005,17.757,2.32,20
+C1,"ELBOW290 shell-ovalisation bends, no pressure, recommended guides",1.343,2.000,7.113,12.169,12.215,18.311,2.63,22
+C2,"ELBOW290 shell-ovalisation bends, 0.6 MPa internal pressure, recommended guides",1.438,2.130,7.195,12.263,12.318,18.633,4.03,41
+D1,"3D BEAM188, guides + proposed vertical shoes (out-of-plane check)",1.382,2.047,7.036,12.113,12.227,18.158,,18
+D2,"3D BEAM188, guides + shoes on runs only (loop unsupported vertically)",0.754,1.382,2.047,2.792,7.036,8.003,,18
+C1_F3,C1 with 3 Fourier terms,1.671,2.482,7.314,12.410,12.434,19.095,27.69,20
+C1_F8,C1 with 8 Fourier terms,1.341,1.998,7.111,12.167,12.213,18.306,2.61,25
+C1_N16,C1 with 16 elements per bend,1.342,1.999,7.112,12.168,12.214,18.308,2.61,24
+B0,"PIPE289 (Timoshenko pipe), rigid bends, recommended guides",2.768,4.838,8.434,13.403,14.013,22.918,4.68,18
+M_1_4,"A1 mesh h = 1 m, 4 chords/bend",1.389,2.057,7.044,12.138,12.250,18.255,0.12,17
+M_0.25_16,"A1 mesh h = 0.25 m, 16 chords/bend",1.381,2.047,7.012,12.107,12.220,18.133,0.11,18
