@@ -68,10 +68,11 @@ SCRIPT = [
      "Both meshes are converged to under half a percent, and higher-fidelity shell and Timoshenko models shift "
      "the modes by only two to four percent."),
     ("Stage 3 conclusions",
-     "To conclude Stage 3: the anchors-only loop rings at the forcing, and of the options we weighed, only guides "
-     "fix it without breaking the code limits. Twelve, twenty-one, twenty-eight metres plus a loop-top guide keep "
-     "every mode within half a percent of our twenty percent target, confirmed in ANSYS. The margin depends on stiff "
-     "guides and the wave speed, so it needs a site check. Over to Beau."),
+     "Stage 3 delivers a working loop. A seven-point-two metre loop between two thirty-metre runs, held by "
+     "seven lateral guides, keeps every in-plane mode at least nineteen-point-five percent from the surge "
+     "harmonics. It runs at seventy-two and eighty-seven percent of the B31.3 stress limits, and ANSYS matches "
+     "every frequency to point one two percent. That margin relies on stiff, gap-free guides, so the frequencies "
+     "are confirmed at commissioning. Over to Beau."),
 ]
 CONCLUSION = (
     "Conclusions",
